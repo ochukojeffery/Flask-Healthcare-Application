@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Data Collection</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:24px; }
+    .card { max-width:520px; margin:auto; background:#fff; padding:24px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+    label { display:block; margin-top:14px; font-weight:bold; }
+    input[type=number], select { width:100%; padding:8px; margin-top:4px; box-sizing:border-box; }
+    .exp { display:flex; align-items:center; gap:10px; margin-top:8px; }
+    .exp label { margin:0; font-weight:normal; width:140px; }
+    .exp input[type=number] { flex:1; margin:0; }
+    button { margin-top:20px; width:100%; padding:10px; background:#1f6feb; color:#fff; border:0; border-radius:6px; font-size:16px; cursor:pointer; }
+    .error { background:#fde2e2; color:#a40000; padding:10px; border-radius:6px; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>Personal Finance Survey</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="error">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post">
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" min="1" max="119" required>
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">-- select --</option>
+      <option>Male</option><option>Female</option><option>Other</option>
+    </select>
+
+    <label for="total_income">Total Income</label>
+    <input type="number" id="total_income" name="total_income" min="0" step="0.01" required>
+
+    <label>Expenses (tick a category and enter the amount spent)</label>
+    {% for c in categories %}
+    <div class="exp">
+      <input type="checkbox" id="chk_{{ c }}" name="chk_{{ c }}" value="1"
+             onchange="document.getElementById('amt_{{ c }}').disabled = !this.checked;">
+      <label for="chk_{{ c }}">{{ c.replace('_',' ').title() }}</label>
+      <input type="number" id="amt_{{ c }}" name="amt_{{ c }}" min="0" step="0.01" placeholder="Amount" disabled>
+    </div>
+    {% endfor %}
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+</body>
+</html>
