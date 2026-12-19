@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn for Flask user data app
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/flask_user_data_app
+EnvironmentFile=/home/ubuntu/flask_user_data_app/.env
+ExecStart=/home/ubuntu/flask_user_data_app/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
